@@ -77,20 +77,13 @@ DOWNLOAD LINK: Dropbox with dl=1 (starts the download immediately, no preview pa
 
 The package is named `iqkex-android.pyz`. Only download and run it if you trust its source.
 
-### Two ways to get it
-
-<p align="center">
-  <a href="#method-a"><img src="https://img.shields.io/badge/METHOD_A-Browser_download-1F6FEB?style=for-the-badge" alt="Method A: browser download"></a>
-  <a href="#method-b"><img src="https://img.shields.io/badge/METHOD_B-Direct_in_Termux-8957E5?style=for-the-badge" alt="Method B: direct in Termux"></a>
-</p>
-
 ### At a glance
 
 | # | Step | What to do |
 |:---:|:---:|---|
 | 01 | Prepare | Install Termux from [F-Droid](https://f-droid.org/packages/com.termux/) |
-| 02 | Download | Tap the green button (Method A) or use one Termux command (Method B) |
-| 03 | Set up | Update packages, install Python |
+| 02 | Download | Tap the big green button, the file saves to Downloads |
+| 03 | Set up | Update packages, install Python, allow storage, open Downloads |
 | 04 | Install | Run `python iqkex-android.pyz --install` |
 | 05 | Launch | Enter `iqkex` |
 
@@ -134,55 +127,42 @@ The package is named `iqkex-android.pyz`. Only download and run it if you trust 
   </picture>
 </h2>
 
+First download the package with the big green button in [Quick start](#quick-start). It saves to your Downloads folder.
+
 ### 1 · Install Termux
 
 Install Termux from [F-Droid](https://f-droid.org/packages/com.termux/). The original guide advises against the Play Store version.
 
-### 2 · Update Termux and install Python
+### 2 · Update packages
 
 ```bash
 pkg update && pkg upgrade
-pkg install python
 ```
 
 If Termux asks you to continue, enter `y` and press **Enter**.
 
-<a name="method-a"></a>
-### 3A · Method A: browser download
+### 3 · Install Python
 
-Tap the green **TAP TO DOWNLOAD** button above and save `iqkex-android.pyz` to Downloads. Then in Termux:
+```bash
+pkg install python
+```
+
+### 4 · Allow storage access
 
 ```bash
 termux-setup-storage
 ```
 
-Allow the permission request, then go to your Downloads folder (the folder name is lowercase):
+Allow the permission request.
+
+### 5 · Go to Downloads
 
 ```bash
-cd ~/storage/downloads
+cd storage
+cd downloads
 ```
 
-Create a folder and move the package into it:
-
-```bash
-mkdir -p iqkex && mv -- [Ii]qkex-android.pyz iqkex/iqkex-android.pyz
-cd iqkex
-```
-
-<a name="method-b"></a>
-### 3B · Method B: direct download inside Termux
-
-No storage permission and no browser needed. Copy and paste this whole block:
-
-```bash
-pkg install curl -y
-mkdir -p ~/iqkex && cd ~/iqkex
-curl -L -o iqkex-android.pyz "https://dl.dropboxusercontent.com/scl/fi/s8zz1ixgkhfsctsj0w046/Iqkex-android.pyz?rlkey=kjqpm731poyt4ls5tzta2ue16&st=909znxa4&dl=1"
-```
-
-### 4 · Install IQkex
-
-From the folder that contains the package, run the installer:
+### 6 · Install IQkex
 
 ```bash
 python iqkex-android.pyz --install
@@ -194,7 +174,9 @@ Keep Termux open until installation finishes. You may see:
 [ iqkex ]  unpacking core..
 ```
 
-### 5 · Launch IQkex
+If Termux says the file is not found, type `ls` and use the exact file name it shows.
+
+### 7 · Launch IQkex
 
 ```bash
 iqkex
