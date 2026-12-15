@@ -186,6 +186,19 @@ iqkex
   <img src="assets/divider.svg" alt="" width="100%">
 </p>
 
+
+<a name="provider-manager"></a>
+<h2 align="center">IQKEx Provider Manager</h2>
+
+The repository includes an OpenAI-compatible provider manager for configuring IQkex models from Termux or any Python 3 environment. It supports provider presets, custom endpoints, model discovery, API-key management, configuration backups, and IQkex reload verification.
+
+```bash
+cd provider-manager
+python3 providerv3.py
+```
+
+See the complete [provider-manager guide](provider-manager/README.md) for installation, supported commands, model-input formats, configuration paths, API-key security, and troubleshooting.
+
 <a name="video-guides"></a>
 <h2 align="center">
   <picture>
