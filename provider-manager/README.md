@@ -1,45 +1,84 @@
 # IQKEx Provider Manager
 
-A small interactive Python utility for managing OpenAI-compatible providers and models in the IQKEx/OpenCode configuration.
+`providerv3.py` is an interactive command-line utility for adding and maintaining OpenAI-compatible AI providers in IQKEx/OpenCode. It is designed for Termux and Linux environments and uses only Python's standard library.
 
-The script supports adding providers from common presets or using a custom endpoint, listing configured providers with masked API keys, deleting providers, changing API-key storage, and adding or removing models.
+The script updates the IQKEx/OpenCode configuration safely, keeps a backup before changes, supports both manually entered and automatically discovered models, and verifies provider visibility through the `iqkex` command when it is installed.
+
+## What this script does
+
+For each provider, the script can store:
+
+- A stable provider ID and display name.
+- An OpenAI-compatible base URL.
+- An API key, or an environment-variable reference instead of a stored key.
+- One or more model IDs.
+- The OpenCode provider package identifier required by the V2 configuration.
+
+The script writes the V2 `providers` section and does not overwrite unrelated configuration fields. If the same provider ID exists in the old V1 `provider` section, the stale V1 entry is removed after the V2 entry is prepared.
 
 ## Features
 
-- Supports common providers such as OpenRouter, NVIDIA NIM, Groq, Cerebras, Gemini, GitHub Models, Hugging Face, Mistral, DeepSeek, OpenAI, and more.
-- Supports local OpenAI-compatible servers such as Ollama and LM Studio.
-- Accepts model names as comma- or space-separated input.
-- Can read model IDs from a `.txt` file, one model per line.
-- Can fetch available models automatically from `<base-url>/models`.
-- Writes the IQKEx/OpenCode V2 `providers` configuration.
-- Creates a timestamped backup before changing an existing configuration.
-- Validates the generated JSON before replacing the configuration.
-- Runs `iqkex reload` and checks `iqkex models` when the `iqkex` command is available.
-- Masks API keys when providers are listed.
+- Interactive menu and command-line actions.
+- Presets for popular hosted providers and local OpenAI-compatible servers.
+- Custom provider support for any compatible endpoint.
+- Model IDs entered directly, loaded from a text file, or fetched from `/models`.
+- Automatic duplicate removal for provider models.
+- API-key listing with masking.
+- API-key replacement, removal, or environment-variable storage.
+- Provider and model deletion with confirmation prompts.
+- Timestamped backups before configuration changes.
+- JSON/JSONC loading with support for comments and trailing commas.
+- Atomic configuration writes with JSON validation before replacement.
+- Detection of other `opencode.json` files in the current and parent directories.
+- Optional `iqkex reload` and `iqkex models` verification after changes.
 
 ## Requirements
 
 - Python 3.8 or newer.
-- No third-party Python packages are required; the script uses only the standard library.
-- IQKEx should be installed and available in `PATH` if you want automatic reload and verification.
-- An API key is required for remote providers. Local providers such as Ollama and LM Studio do not require one.
+- No third-party Python packages.
+- IQKEx in `PATH` for automatic reload and verification. The configuration editor still works if IQKEx is not installed.
+- Network access when using a hosted provider or the `auto` model-discovery option.
 
-## Quick start
+For remote providers, use the provider's API key. Ollama and LM Studio are local presets and do not require a remote API key.
+
+## Installation
+
+Clone or download this repository, then enter the script directory:
 
 ```bash
-cd provider-manager
+cd iqkex/provider-manager
 python3 providerv3.py
 ```
 
-The interactive menu provides these actions:
+The script does not need to be installed as a Python package and does not create a virtual environment.
 
-1. Add a provider
-2. List all providers
-3. Delete providers
-4. Change, remove, or externalize an API key
-5. Add or remove models
+On Termux, install Python if necessary:
 
-Choose `0` to exit.
+```bash
+pkg update && pkg upgrade
+pkg install python
+```
+
+## Interactive menu
+
+Run the script without arguments to open the menu:
+
+```bash
+python3 providerv3.py
+```
+
+The menu contains:
+
+| Option | Action |
+|---:|---|
+| `1` | Add a provider from a preset or custom endpoint |
+| `2` | List all providers with masked keys |
+| `3` | Delete one or more providers |
+| `4` | Change, remove, or externalize an API key |
+| `5` | List, add, or remove models |
+| `0` | Exit |
+
+The script asks for a confirmation before destructive provider, model, or API-key removal operations.
 
 ## Command-line usage
 
@@ -47,96 +86,175 @@ Choose `0` to exit.
 # Open the interactive menu
 python3 providerv3.py
 
-# Show provider presets
+# Show all available presets
 python3 providerv3.py --presets
 
 # Add a provider interactively
 python3 providerv3.py --add
 
-# Add a provider using a preset ID
+# Add a provider using its preset ID
 python3 providerv3.py --add openrouter
 python3 providerv3.py --add nvidia
 python3 providerv3.py --add groq
 
-# List configured providers; API keys are masked
+# List providers; keys are masked in the output
 python3 providerv3.py --list
 
 # Delete providers
 python3 providerv3.py --rm
 
-# Change, remove, or move an API key to an environment variable
+# Change, remove, or externalize a provider key
 python3 providerv3.py --key
 
 # Add or remove models
 python3 providerv3.py --models
 ```
 
-The delete command also accepts `--delete`, `--remove`, or `--del`. The list command also accepts `--ls`.
+Supported aliases:
+
+- Delete: `--rm`, `--delete`, `--remove`, `--del`
+- List: `--list`, `--ls`
+
+## Supported provider presets
+
+The current preset list includes:
+
+| ID | Provider | Base URL |
+|---|---|---|
+| `openrouter` | OpenRouter | `https://openrouter.ai/api/v1` |
+| `nvidia` | NVIDIA NIM | `https://integrate.api.nvidia.com/v1` |
+| `groq` | Groq | `https://api.groq.com/openai/v1` |
+| `cerebras` | Cerebras | `https://api.cerebras.ai/v1` |
+| `gemini` | Google Gemini | `https://generativelanguage.googleapis.com/v1beta/openai` |
+| `github-models` | GitHub Models | `https://models.github.ai/inference` |
+| `huggingface` | Hugging Face | `https://router.huggingface.co/v1` |
+| `sambanova` | SambaNova | `https://api.sambanova.ai/v1` |
+| `together` | Together AI | `https://api.together.xyz/v1` |
+| `fireworks` | Fireworks AI | `https://api.fireworks.ai/inference/v1` |
+| `mistral` | Mistral | `https://api.mistral.ai/v1` |
+| `deepseek` | DeepSeek | `https://api.deepseek.com/v1` |
+| `xai` | xAI/Grok | `https://api.x.ai/v1` |
+| `openai` | OpenAI | `https://api.openai.com/v1` |
+| `anthropic` | Anthropic OpenAI-compatible endpoint | `https://api.anthropic.com/v1` |
+| `cohere` | Cohere compatibility endpoint | `https://api.cohere.ai/compatibility/v1` |
+| `perplexity` | Perplexity | `https://api.perplexity.ai` |
+| `venice` | Venice AI | `https://api.venice.ai/api/v1` |
+| `ollama` | Ollama local server | `http://localhost:11434/v1` |
+| `lmstudio` | LM Studio local server | `http://localhost:1234/v1` |
+
+The preset URL can be changed during setup. Select the custom option when the provider is not in this list.
 
 ## Adding models
 
-When adding a provider, the script accepts any of these model-input formats:
+During provider setup or model editing, enter one of the following:
+
+### Type model IDs
+
+Separate IDs with commas, spaces, or semicolons:
 
 ```text
-# Multiple IDs typed directly
 llama-3.1-8b-instruct, qwen2.5-72b-instruct
-
-# A text file containing one model ID per line
-~/models.txt
-
-# Fetch every model from the provider's models endpoint
-auto
-
-# Fetch only model IDs containing a word
-auto:llama
 ```
 
-Blank lines and lines beginning with `#` or `//` are ignored when reading a model file.
+### Load IDs from a text file
 
-## Configuration location
-
-By default, the script reads and updates:
+Provide a path to a `.txt` file containing one model ID per line:
 
 ```text
-~/.config/opencode/opencode.json
+~/models.txt
 ```
 
-If `~/.config/opencode/opencode.jsonc` exists and the JSON file does not, the JSONC file is used instead. You can override the base configuration directory with `XDG_CONFIG_HOME`:
+Blank lines and lines beginning with `#` or `//` are ignored. Duplicate IDs are stored only once.
+
+### Discover IDs from the provider
+
+Use `auto` to request `<base-url>/models`:
+
+```text
+auto
+```
+
+Use `auto:word` to keep only IDs containing a case-insensitive filter:
+
+```text
+auto:llama
+auto:free
+```
+
+The discovery request sends the API key as a Bearer token and has a 25-second timeout. Some providers do not expose a compatible models endpoint; use manual IDs or a text file for those providers.
+
+## Configuration behavior
+
+By default, the script selects the first available file in this order:
+
+1. `~/.config/opencode/opencode.json`
+2. `~/.config/opencode/opencode.jsonc`
+3. A new `~/.config/opencode/opencode.json`
+
+Set `XDG_CONFIG_HOME` to use another configuration directory:
 
 ```bash
 XDG_CONFIG_HOME=/path/to/config python3 providerv3.py --list
 ```
 
-Before modifying an existing configuration, a timestamped backup is created next to it, for example:
+The script understands regular JSON and common JSONC formatting, including `//` comments, `/* ... */` comments, and trailing commas.
+
+When saving an existing file, it first creates a timestamped backup beside it:
 
 ```text
 opencode.json.bak-1734300000
 ```
 
-The script also removes a stale V1 `provider` entry when the same provider ID is written in the V2 `providers` section.
+The new JSON is validated before an atomic replacement. If an existing configuration cannot be parsed, the original is copied to a `.broken-TIMESTAMP` file and the script starts with a fresh configuration instead of silently discarding it.
+
+## IQKEx verification flow
+
+After a write, the script attempts to:
+
+```bash
+iqkex reload
+iqkex models
+```
+
+It checks that the configured provider's models appear as `provider-id/model-id`. For deletion, it checks that removed provider IDs no longer appear.
+
+If `iqkex` is not available, the script reports that verification was skipped and leaves the configuration change in place. You can verify manually later:
+
+```bash
+iqkex reload
+iqkex models
+```
+
+If the provider is still missing, restart the service and inspect the loaded configuration:
+
+```bash
+iqkex service restart
+iqkex models
+iqkex debug config
+```
 
 ## API-key security
 
-API keys are entered interactively and are stored in the IQKEx/OpenCode configuration unless you choose the environment-variable option from the key-management menu.
+The list command masks stored keys, but the configuration file can contain the complete key. Never commit `opencode.json`, its backups, or any file containing a real API key to GitHub.
 
-For better security, choose the environment-variable option and export the variable before starting IQKEx:
+For improved security, use the key-management action and select the environment-variable option. Then export the variable before starting IQKEx:
 
 ```bash
 export OPENROUTER_API_KEY="your-key"
 python3 providerv3.py --key
 ```
 
-Do not commit `opencode.json`, backups, or API keys to a public repository. The list operation masks keys, but the configuration file itself may still contain the full value.
+The script stores the selected variable name in the provider entry instead of storing the key value. Do not paste real API keys into issue reports, screenshots, commits, or public documentation.
 
-## Termux notes
+## Termux storage
 
-This script is suitable for Termux. If you need to read a model list from shared Android storage, run this once and grant permission:
+To load a model list from Android shared storage, run this once in Termux:
 
 ```bash
 termux-setup-storage
 ```
 
-Then provide a path such as:
+Then use a path such as:
 
 ```text
 /sdcard/Download/models.txt
@@ -146,36 +264,38 @@ Then provide a path such as:
 
 ### `iqkex` command not found
 
-The configuration can still be written, but the script cannot automatically run the reload and model verification steps. Install IQKEx or ensure its executable is in `PATH`, then run:
-
-```bash
-iqkex reload
-iqkex models
-```
+The file can still be edited. Install IQKEx or add it to `PATH`, then run `iqkex reload` and `iqkex models` manually.
 
 ### Models are not visible
 
-Try restarting the IQKEx service:
+Check that the base URL is correct, the API key is valid, and the model ID is supported by the provider. Then try:
 
 ```bash
 iqkex service restart
+iqkex debug config
 iqkex models
 ```
 
-If another `opencode.json` or `opencode.jsonc` exists in the current or parent directories, IQKEx may merge it and override the global configuration. The script warns when it detects such files. Use `iqkex debug config` to inspect the configuration files IQKEx loads.
+### A provider seems to be overridden
 
-### Provider model discovery fails
+IQKEx may merge another `opencode.json` or `opencode.jsonc` from the current directory or a parent directory. The script warns when it detects these files. Inspect the complete merge using `iqkex debug config`.
 
-Some providers do not expose a compatible `/models` endpoint. In that case, type model IDs manually or provide a `.txt` file instead of using `auto`.
+### `auto` model discovery fails
+
+The provider may not implement an OpenAI-compatible `/models` endpoint, may require a different URL, or may reject the key. Enter model IDs manually or use a `.txt` model list instead.
+
+### An existing configuration is damaged
+
+Look for the backup or broken-file copy printed by the script, restore it if necessary, and check the JSON before trying again.
 
 ## Project files
 
 ```text
-.
+provider-manager/
 ├── providerv3.py   # Provider manager script
-└── README.md       # Usage and configuration guide
+└── README.md       # Script documentation
 ```
 
 ## License
 
-No license was supplied with the original script. Add a license file before redistributing this project.
+No license was supplied with the original script. Add a license file before redistributing or modifying this utility.
