@@ -66,16 +66,16 @@ DOWNLOAD LINK: Dropbox with dl=1 (starts the download immediately, no preview pa
 > The original guide recommends **more than 40 GB of free storage**. Please read [Storage and safety](#storage-and-safety) before installing.
 
 <p align="center">
-  <a href="https://dl.dropboxusercontent.com/scl/fi/s8zz1ixgkhfsctsj0w046/Iqkex-android.pyz?rlkey=kjqpm731poyt4ls5tzta2ue16&st=909znxa4&dl=1">
-    <img src="assets/download-button.svg" alt="DOWNLOAD NOW: iqkex-android.pyz" width="400">
+  <a href="https://www.dropbox.com/scl/fi/99x8j5zvrjde4l9qnw9kb/Iqkex-android-v1.pyz?rlkey=ybyhlxy23netlhajx06kp5xg4&st=dmyft52r&dl=1">
+    <img src="assets/download-button.svg" alt="DOWNLOAD NOW: Iqkex-android-v1.pyz" width="400">
   </a>
 </p>
 
 <p align="center"><strong>Tap the big green button. The download starts right away.</strong></p>
 
-<p align="center"><sub>Button not showing? <a href="https://dl.dropboxusercontent.com/scl/fi/s8zz1ixgkhfsctsj0w046/Iqkex-android.pyz?rlkey=kjqpm731poyt4ls5tzta2ue16&st=909znxa4&dl=1">Tap here to download iqkex-android.pyz</a></sub></p>
+<p align="center"><sub>Button not showing? <a href="https://www.dropbox.com/scl/fi/99x8j5zvrjde4l9qnw9kb/Iqkex-android-v1.pyz?rlkey=ybyhlxy23netlhajx06kp5xg4&st=dmyft52r&dl=1">Tap here to download Iqkex-android-v1.pyz</a></sub></p>
 
-The package is named `iqkex-android.pyz`. Only download and run it if you trust its source.
+The package is named `Iqkex-android-v1.pyz`. Only download and run it if you trust its source.
 
 ### At a glance
 
@@ -84,7 +84,7 @@ The package is named `iqkex-android.pyz`. Only download and run it if you trust 
 | 01 | Prepare | Install Termux from [F-Droid](https://f-droid.org/packages/com.termux/) |
 | 02 | Download | Tap the big green button, the file saves to Downloads |
 | 03 | Set up | Update packages, install Python, allow storage, open Downloads |
-| 04 | Install | Run `python iqkex-android.pyz --install` |
+| 04 | Install | Run `python Iqkex-android-v1.pyz --install` |
 | 05 | Launch | Enter `iqkex` |
 
 <p align="center">
@@ -165,7 +165,7 @@ cd downloads
 ### 6 · Install IQkex
 
 ```bash
-python iqkex-android.pyz --install
+python Iqkex-android-v1.pyz --install
 ```
 
 Keep Termux open until installation finishes. You may see:
