@@ -4,7 +4,7 @@ REPO LAYOUT (file names are case-sensitive, keep them exactly):
   README.md                          <- repo root (first page)
   assets/                            <- folder name: lowercase "assets"
     download-button.svg              (big download button)
-    logo.png                         (main logo, static image)
+    logo-black.png                   (main logo, static image)
     divider.svg                      (animated divider between sections)
     preview-1.png                    (home screen screenshot)
     prewiew-2.png                    (model select screenshot; "prewiew" spelling is intentional)
@@ -20,7 +20,7 @@ DOWNLOAD LINK: Dropbox with dl=1 (starts the download immediately, no preview pa
 -->
 
 <div align="center">
-  <img src="assets/logo.png" alt="IQkex" width="370">
+  <img src="assets/logo-black.png" alt="IQkex" width="370">
 </div>
 
 <h1 align="center">
