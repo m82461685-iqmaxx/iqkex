@@ -20,7 +20,7 @@ DOWNLOAD LINK: Dropbox with dl=1 (starts the download immediately, no preview pa
 -->
 
 <p align="center">
-  <img src="assets/logo.png" alt="IQkex" width="180">
+  <img src="assets/logo.png" alt="IQkex" width="370">
 </p>
 
 <h1 align="center">
