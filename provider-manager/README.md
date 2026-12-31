@@ -80,6 +80,8 @@ The menu contains:
 
 The script asks for a confirmation before destructive provider, model, or API-key removal operations.
 
+To add another API key for a provider, run **Add provider** again and select the same preset or name. At the duplicate-provider prompt, pressing **Enter** now creates a separate account with its own key and provider ID; choose `1` only when you intend to replace the existing account's key. The manager does not impose a fixed account-count limit (practical storage and provider limits still apply).
+
 ## Command-line usage
 
 ```bash

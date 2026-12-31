@@ -226,7 +226,10 @@ def parse_models(text, base_url, api_key):
 
 def atomic_write(path, data):
     tmp = path + ".tmp"
-    with open(tmp, "w", encoding="utf-8") as fh:
+    fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+    if os.name != "nt":
+        os.fchmod(fd, 0o600)
+    with os.fdopen(fd, "w", encoding="utf-8") as fh:
         json.dump(data, fh, indent=2, ensure_ascii=False)
         fh.write("\n")
     with open(tmp, "r", encoding="utf-8") as fh:  # verify before replacing
@@ -281,6 +284,8 @@ def save_config(path, config):
     if os.path.isfile(path):
         backup = f"{path}.bak-{int(time.time())}"
         shutil.copy2(path, backup)
+        if os.name != "nt":
+            os.chmod(backup, 0o600)
         say(f"Backup saved: {backup}")
     atomic_write(path, config)
 
@@ -459,7 +464,10 @@ def add_provider(preset_arg=None):
         say(f"\n'{provider_id}' already exists.")
         say("  1) Update it (new key / extra models)")
         say("  2) Add as a separate account (own key, new id)")
-        c = ask("Choose [1]: ", allow_empty=True) or "1"
+        c = ask("Choose [2]: ", allow_empty=True) or "2"
+        while c not in ("1", "2"):
+            say("   Please choose 1 (replace/update) or 2 (new account).")
+            c = ask("Choose [2]: ", allow_empty=True) or "2"
         if c == "2":
             n = 2
             while f"{provider_id}-{n}" in existing_ids:
