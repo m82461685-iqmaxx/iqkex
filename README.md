@@ -19,9 +19,9 @@ REPO LAYOUT (file names are case-sensitive, keep them exactly):
 DOWNLOAD LINK: Dropbox with dl=1 (starts the download immediately, no preview page).
 -->
 
-<p align="center">
+<div align="center">
   <img src="assets/logo.png" alt="IQkex" width="370">
-</p>
+</div>
 
 <h1 align="center">
   <picture>
